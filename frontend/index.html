@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnippetVault | Premium Code Library</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <header>
+        <div class="logo">
+            <span class="icon">⚡</span>
+            <h1>SnippetVault</h1>
+        </div>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search snippets..." autocomplete="off">
+            <kbd>Ctrl + K</kbd>
+        </div>
+        <button id="addBtn" class="btn-primary">+ New Snippet</button>
+    </header>
+
+    <main>
+        <aside class="sidebar">
+            <h3>Trending Tags</h3>
+            <div id="tagCloud" class="tag-cloud">
+                <!-- Tags will be loaded here -->
+            </div>
+        </aside>
+
+        <section class="content">
+            <div class="filter-bar">
+                <span id="activeFilter">All Snippets</span>
+                <button id="clearFilter" class="btn-text" style="display: none;">Clear</button>
+            </div>
+            <div id="snippetGrid" class="snippet-grid">
+                <!-- Snippets will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Create New Snippet</h2>
+            <form id="snippetForm">
+                <input type="hidden" id="snippetId">
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input type="text" id="title" required placeholder="e.g. MongoDB Connection Helper">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="language">Language</label>
+                        <select id="language" required>
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="html">HTML</option>
+                            <option value="css">CSS</option>
+                            <option value="sql">SQL</option>
+                            <option value="bash">Bash</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="tags">Tags (comma separated)</label>
+                    <input type="text" id="tags" placeholder="db, mongodb, auth">
+                </div>
+                <div class="form-group">
+                    <label for="code">Code</label>
+                    <textarea id="code" required rows="10" placeholder="Paste your code here..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="closeModal" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Snippet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- View Snippet Modal -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content view-modal-content">
+            <div class="view-header">
+                <h2 id="viewTitle">Snippet Title</h2>
+                <span id="viewLang" class="lang-badge">javascript</span>
+            </div>
+            <div class="view-code-container">
+                <pre><code id="viewCode"></code></pre>
+            </div>
+            <div id="viewTags" class="card-tags"></div>
+            <div class="modal-actions">
+                <button id="editBtn" class="btn-secondary">Edit Snippet</button>
+                <button id="copyBtn" class="btn-primary">Copy Code</button>
+                <button id="closeViewModal" class="btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
